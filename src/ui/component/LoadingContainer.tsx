@@ -1,0 +1,9 @@
+export default function LoadingContainer(){
+    return(
+        <div className="d-flex justify-content-center align-items-center">
+            <img src = "https://cdn.pixabay.com/animation/2023/10/08/03/19/03-19-26-213_512.gif"
+                 alt = "Loading"
+                 style = {{height:"80%"}}/>
+        </div>
+    )
+}
