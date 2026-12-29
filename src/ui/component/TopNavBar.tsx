@@ -14,14 +14,15 @@ export default function TopNavBar(){
         if (loginUser){
             return(
                 <>
-                    <div className="text-white">
+                    <div className="text-white me-3">
                         {loginUser.email}
                     </div>
                     <div>
-                        <Button variant="warning">
+                        <Link to ={"/cart"}>
+                        <Button className = "me-3" variant="warning">
                             <FontAwesomeIcon icon={faCartShopping} style ={{color:"rgb(255,255,255)",}}/>
                         </Button>
-
+                        </Link>
                     </div>
                     <div>
                         <Button variant="danger" onClick = {()=> signOut()}>
