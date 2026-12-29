@@ -1,0 +1,18 @@
+[
+  {
+    "pid": 1,
+    "name": "無線藍牙降噪耳機",
+    "imageUrl": "https://img.pikbest.com/templates/20241117/-22aerosound-2000-wireless-earphones-advertisement-design-22_11099825.jpg!sw800",
+    "price": 598.00,
+    "cartQuantity": 10,
+    "stock": 110
+  },
+  {
+    "pid": 2,
+    "name": "多功能智能運動手錶",
+    "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT06vrsPvrW3idjjz677-KNH-qISspNLiAWOlbClvza6w&s",
+    "price": 1299.50,
+    "cartQuantity": 5,
+    "stock": 25
+  }
+]

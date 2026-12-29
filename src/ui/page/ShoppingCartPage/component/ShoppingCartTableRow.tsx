@@ -2,20 +2,24 @@ import QuantitySelector from "../../../component/QuantitySelector.tsx";
 import {Button} from "react-bootstrap";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faTrash} from "@fortawesome/free-solid-svg-icons";
+import type {CartItemDto} from "../../../../data/cartItem.ts";
 
-export default function ShoppingCartTableRow(){
+interface Props{
+    dto: CartItemDto
+}
+
+export default function ShoppingCartTableRow({dto}:Props){
     return(
         <>
             <tr className="align-middle">
                 <td>
-                    <img height = "120" src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT06vrsPvrW3idjjz677-KNH-qISspNLiAWOlbClvza6w&s"/>
-                </td>
-                <td>多功能智能運動手錶</td>
-                <td>$1299.50</td>
+                    <img height = "120" src = {dto.imageUrl} alt="product Photo"/> </td>
+                <td>{dto.name}</td>
+                <td>{dto.price.toLocaleString()}</td>
                 <td><QuantitySelector handleMinusOne={()=>{}}
                                       handlePlusOne={()=>{}}
-                                      quantity={3} stock={90}/></td>
-                <td>$17880.00</td>
+                                      quantity={dto.cartQuantity} stock={dto.stock}/></td>
+                <td>{(dto.cartQuantity * dto.price)}</td>
                 <td>
                     <Button variant = "danger">
                         <FontAwesomeIcon icon={faTrash}/>
