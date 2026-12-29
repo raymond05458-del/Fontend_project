@@ -1,7 +1,53 @@
-import {Button, Container, Navbar} from "react-bootstrap";
-import {Link} from "@tanstack/react-router";
+import {Button, Container, Navbar, Spinner} from "react-bootstrap";
+import {Link, useNavigate} from "@tanstack/react-router";
+import {useContext} from "react";
+import {UserContext} from "../../context/UserContext.tsx";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faCartShopping} from "@fortawesome/free-solid-svg-icons";
+import {signOut} from "../../authService/firebaseAuthService.ts";
 
 export default function TopNavBar(){
+    const navigate = useNavigate();
+    const loginUser=useContext(UserContext);
+
+    const renderLoginContainer =()=>{
+        if (loginUser){
+            return(
+                <>
+                    <div className="text-white">
+                        {loginUser.email}
+                    </div>
+                    <div>
+                        <Button variant="warning">
+                            <FontAwesomeIcon icon={faCartShopping} style ={{color:"rgb(255,255,255)",}}/>
+                        </Button>
+
+                    </div>
+                    <div>
+                        <Button variant="danger" onClick = {()=> signOut()}>
+                           Logout
+                        </Button>
+                    </div>
+                </>
+            )
+        }else if (loginUser === null){
+            return(
+            <Button
+                variant="light"
+                onClick = {()=>{
+                    void navigate({to:"/Login"})
+                }}
+            >
+                Login
+            </Button>
+            )
+        }else{
+            return(
+                <Spinner className="text-white"/>
+            )
+        }
+    }
+
     return(
         <Navbar bg="dark" data-bs-theme="dark" sticky="top">
             <Container>
@@ -11,9 +57,7 @@ export default function TopNavBar(){
 
                 <Navbar.Toggle />
                 <Navbar.Collapse className="justify-content-end">
-                    <Button variant = "light">
-                        Login
-                    </Button>
+                    {renderLoginContainer()}
                 </Navbar.Collapse>
             </Container>
         </Navbar>

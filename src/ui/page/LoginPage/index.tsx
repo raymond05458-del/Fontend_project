@@ -1,0 +1,74 @@
+import TopNavBar from "../../component/TopNavBar.tsx";
+import {Alert, Button, Container, Form} from "react-bootstrap";
+import {signInWithEmailAndPassword, signInWithGoogle} from "../../../authService/firebaseAuthService.ts";
+import {useRouter} from "@tanstack/react-router";
+import {useState} from "react";
+import {GoogleLoginButton} from "react-social-login-buttons";
+
+export default function LoginPage(){
+    const router = useRouter()
+    const [isLoginFailed, setIsLoginFailed] = useState(false);
+    const [isLoginIng, setIsLoginIng] = useState(false);
+
+    const handleSubmit = async (event:React.SubmitEvent<HTMLFormElement>)=>{
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+
+        const email: string = formData.get("email")?.toString()?? "";
+        const password: string = formData.get("password")?.toString()?? "";
+
+        setIsLoginIng(true);
+        const result = await signInWithEmailAndPassword(email, password);
+
+        if (result){
+            router.history.back();
+        }else{
+            setIsLoginFailed(true);
+        }
+        setIsLoginIng(false);
+    }
+
+    const handleGoogleLogin = async () =>{
+       const result = await signInWithGoogle();
+       if (result) {
+           router.history.back();
+       }else{
+           setIsLoginFailed(true);
+       }
+    }
+
+    return(
+        <>
+            <TopNavBar/>
+            <Container>
+                <Form
+                onSubmit={handleSubmit}
+                >
+                    { isLoginFailed &&
+                    <Alert variant="danger">
+                        Login Failed!
+                    </Alert>
+                    }
+
+                    <Form.Group className="mb-3" controlId="formBasicEmail">
+                        <Form.Label>Email address</Form.Label>
+                        <Form.Control type="email" name="email" placeholder="Enter email" />
+                    </Form.Group>
+
+                    <Form.Group className="mb-3" controlId="formBasicPassword">
+                        <Form.Label>Password</Form.Label>
+                        <Form.Control type="password" name="password" placeholder="Password" />
+                    </Form.Group>
+
+                    <Button variant="primary" type="submit" disabled={isLoginIng}>
+                        Login
+                    </Button>
+                </Form>
+                <hr/>
+                <GoogleLoginButton onClick={handleGoogleLogin} />
+
+            </Container>
+        </>
+    )
+}

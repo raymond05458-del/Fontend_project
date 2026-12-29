@@ -6,6 +6,7 @@ import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 
 import 'bootstrap/dist/css/bootstrap.min.css';
+import {serviceInit} from "./authService/firebaseAuthService.ts";
 
 // Create a new router instance
 const router = createRouter({ routeTree })
@@ -16,6 +17,8 @@ declare module '@tanstack/react-router' {
         router: typeof router
     }
 }
+//Firebase service init
+serviceInit();
 
 // Render the app
 const rootElement = document.getElementById('root')!
