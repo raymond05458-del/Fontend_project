@@ -19,3 +19,12 @@ export async function putCartItem(pid:number, quantity:number){
     );
     return response.data;
 }
+
+export async function patchCartItemQuantity(pid:number, quantity:number){
+    const response = await axios.patch(
+        `${baseUrl}/cart/items/${pid}/${quantity}`,
+        undefined,
+        await getAuthConfig()
+    );
+    return response.data;
+}

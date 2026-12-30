@@ -39,6 +39,18 @@ export default function ShoppingCartPage(){
         return dtoList.reduce(addPrice,0)
     }
 
+    const handleQuantityChange = (pid:number,quantity:number)=>{
+      setDtoList(
+          dtoList?.map((dto)=>{
+              if(dto.pid===pid){
+                  dto.cartQuantity = quantity;
+              }
+              return dto;
+              }
+          )
+      )
+    }
+
     return(
         <>
             <TopNavBar/>
@@ -69,7 +81,8 @@ export default function ShoppingCartPage(){
                                 (dto)=>(
                                     <ShoppingCartTableRow
                                         dto={dto}
-                                        key={dto.pid}/>
+                                        key={dto.pid}
+                                    handleQuantityChange = {handleQuantityChange}/>
                                 )
                             )
                         }
