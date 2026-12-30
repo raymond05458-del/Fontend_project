@@ -51,6 +51,14 @@ export default function ShoppingCartPage(){
       )
     }
 
+    const handleDelete = (pid:number)=>{
+      setDtoList(
+          dtoList?.filter((dto)=>(
+              dto.pid !==pid)
+          )
+      )
+    }
+
     return(
         <>
             <TopNavBar/>
@@ -82,7 +90,8 @@ export default function ShoppingCartPage(){
                                     <ShoppingCartTableRow
                                         dto={dto}
                                         key={dto.pid}
-                                    handleQuantityChange = {handleQuantityChange}/>
+                                    handleQuantityChange = {handleQuantityChange}
+                                    handleDelete={handleDelete}/>
                                 )
                             )
                         }

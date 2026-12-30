@@ -28,3 +28,10 @@ export async function patchCartItemQuantity(pid:number, quantity:number){
     );
     return response.data;
 }
+
+export async function deleteCartItem(pid:number){
+    await axios.delete(
+        `${baseUrl}/cart/items/${pid}`,
+        await getAuthConfig()
+    );
+}
