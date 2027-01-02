@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LoginIndexRouteImport } from './routes/Login/index'
 import { Route as CartIndexRouteImport } from './routes/cart/index'
+import { Route as CheckoutTidRouteImport } from './routes/checkout/$tid'
 import { Route as ErrorIndexRouteImport } from './routes/error/index'
 import { Route as ProductProductIdRouteImport } from './routes/product/$productId'
 
@@ -30,6 +31,11 @@ const CartIndexRoute = CartIndexRouteImport.update({
   path: '/cart/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutTidRoute = CheckoutTidRouteImport.update({
+  id: '/checkout/$tid',
+  path: '/checkout/$tid',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ErrorIndexRoute = ErrorIndexRouteImport.update({
   id: '/error/',
   path: '/error/',
@@ -43,6 +49,7 @@ const ProductProductIdRoute = ProductProductIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkout/$tid': typeof CheckoutTidRoute
   '/product/$productId': typeof ProductProductIdRoute
   '/Login/': typeof LoginIndexRoute
   '/cart/': typeof CartIndexRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkout/$tid': typeof CheckoutTidRoute
   '/product/$productId': typeof ProductProductIdRoute
   '/Login': typeof LoginIndexRoute
   '/cart': typeof CartIndexRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkout/$tid': typeof CheckoutTidRoute
   '/product/$productId': typeof ProductProductIdRoute
   '/Login/': typeof LoginIndexRoute
   '/cart/': typeof CartIndexRoute
@@ -65,15 +74,34 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/product/$productId' | '/Login/' | '/cart/' | '/error/'
+  fullPaths:
+    | '/'
+    | '/checkout/$tid'
+    | '/product/$productId'
+    | '/Login/'
+    | '/cart/'
+    | '/error/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/product/$productId' | '/Login' | '/cart' | '/error'
+  to:
+    | '/'
+    | '/checkout/$tid'
+    | '/product/$productId'
+    | '/Login'
+    | '/cart'
+    | '/error'
   id:
-    '__root__' | '/' | '/product/$productId' | '/Login/' | '/cart/' | '/error/'
+    | '__root__'
+    | '/'
+    | '/checkout/$tid'
+    | '/product/$productId'
+    | '/Login/'
+    | '/cart/'
+    | '/error/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckoutTidRoute: typeof CheckoutTidRoute
   ProductProductIdRoute: typeof ProductProductIdRoute
   LoginIndexRoute: typeof LoginIndexRoute
   CartIndexRoute: typeof CartIndexRoute
@@ -103,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CartIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/$tid': {
+      id: '/checkout/$tid'
+      path: '/checkout/$tid'
+      fullPath: '/checkout/$tid'
+      preLoaderRoute: typeof CheckoutTidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/error/': {
       id: '/error/'
       path: '/error'
@@ -122,6 +157,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckoutTidRoute: CheckoutTidRoute,
   ProductProductIdRoute: ProductProductIdRoute,
   LoginIndexRoute: LoginIndexRoute,
   CartIndexRoute: CartIndexRoute,

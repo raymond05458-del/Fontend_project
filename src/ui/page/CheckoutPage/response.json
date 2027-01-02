@@ -1,0 +1,48 @@
+{
+  "tid": 3,
+  "buyerUid": 1,
+  "dateTime": "20270102T16:41:00",
+  "status": "PREPARE",
+  "total": 11060.50,
+  "items": [
+    {
+      "tpid": 4,
+      "product": {
+        "pid": 1,
+        "name": "無線藍牙降噪耳機",
+        "description": "具備主動降噪功能、高音質表現及 20 小時超長續航",
+        "imageUrl": "https://img.pikbest.com/templates/20241117/-22aerosound-2000-wireless-earphones-advertisement-design-22_11099825.jpg!sw800",
+        "price": 598.00,
+        "stock": 110
+      },
+      "quantity": 7,
+      "subtotal": 4186.00
+    },
+    {
+      "tpid": 5,
+      "product": {
+        "pid": 2,
+        "name": "多功能智能運動手錶",
+        "description": "支援全天候心率監測、GPS 精準定位及多種運動模式",
+        "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT06vrsPvrW3idjjz677-KNH-qISspNLiAWOlbClvza6w&s",
+        "price": 1299.50,
+        "stock": 25
+      },
+      "quantity": 5,
+      "subtotal": 6497.50
+    },
+    {
+      "tpid": 6,
+      "product": {
+        "pid": 4,
+        "name": "陶瓷手調咖啡杯套裝",
+        "description": "手工製作質感陶器，包含保溫杯蓋及不銹鋼攪拌匙，送禮自用皆宜",
+        "imageUrl": "https://ekaceramic.com/wp-content/uploads/2025/02/15-oz-ceramic-coffee-cup-with-handle-4-1024x1024.jpg",
+        "price": 188.50,
+        "stock": 200
+      },
+      "quantity": 2,
+      "subtotal": 377.00
+    }
+  ]
+}
